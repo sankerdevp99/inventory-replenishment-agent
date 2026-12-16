@@ -68,7 +68,7 @@ class GeminiLLM:
 
         self.genai = genai
         self.client = genai.Client()
-        self.model = model or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.model = model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
         self.temperature = temperature
         self.min_interval_s = float(os.getenv("GEMINI_MIN_INTERVAL_S", min_interval_s if min_interval_s is not None else 4.0))
         self.max_retries = max_retries

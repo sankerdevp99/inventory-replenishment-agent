@@ -40,7 +40,7 @@ class SimConfig(BaseModel):
 
 
 class AgentSettings(BaseModel):
-    model: str = Field(default="gemini-2.5-flash", description="Gemini model id (env GEMINI_MODEL)")
+    model: str = Field(default="gemini-3.5-flash", description="Gemini model id (env GEMINI_MODEL)")
     temperature: float = 0.2
     min_interval_s: float = 4.0  # simple client-side rate limit for the free tier
     max_retries: int = 6
