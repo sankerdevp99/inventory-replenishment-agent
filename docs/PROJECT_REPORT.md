@@ -135,11 +135,51 @@ Observations:
 - Most baseline stockouts happen during promotions and supplier disruptions, the events the rules cannot see.
   That is the gap the agent is designed to close.
 
-### Agent (pending)
+### Agent (measured, gemini-3.5-flash, seeds 0-2)
 
-*To be filled in from `results/summary.md` after running*
-`python -m replenish.evaluate --seeds 0 1 2 --policies sq sq_cheapest agent`.
-Report the numbers as they come out, including any metric where the agent is worse.
+| Metric | (s,Q) standard | (s,Q) cheapest | Agent | Agent, no reflection |
+|---|---|---|---|---|
+| Fill rate | 97.0% ± 1.1% | 95.7% ± 0.4% | 99.2% ± 0.7% | 99.7% ± 0.2% |
+| Stockout rate | 3.02% ± 1.09% | 4.31% ± 0.43% | 0.84% ± 0.69% | 0.28% ± 0.18% |
+| Net cost ($) | 495,282 ± 76,516 | 419,349 ± 64,721 | 453,053 ± 68,775 | 449,957 ± 54,326 |
+| Stockout penalty ($) | 17,898 ± 5,889 | 25,791 ± 1,442 | 3,777 ± 3,069 | 1,309 ± 939 |
+| Holding cost ($) | 2,952 ± 454 | 3,148 ± 303 | 4,267 ± 708 | 4,320 ± 590 |
+| Purchase cost ($) | 544,445 ± 82,997 | 493,107 ± 76,354 | 543,547 ± 79,672 | 548,862 ± 83,047 |
+| Purchase orders | 59 ± 4 | 63 ± 5 | 64 ± 2 | 63 ± 2 |
+
+Per seed (stockout rate / net cost):
+
+| Seed | Agent | Agent, no reflection |
+|---|---|---|
+| 0 | 1.18% / $417,702 | 0.40% / $426,166 |
+| 1 | 0.05% / $532,314 | 0.07% / $512,120 |
+| 2 | 1.29% / $409,142 | 0.36% / $411,586 |
+
+Findings:
+1. **Service level.** The agent reduces lost demand by 72% against the standard rule and 80% against the
+   cheapest-supplier rule. Its fill rate is 99.2% versus 97.0% and 95.7%. Reading the event calendar is the
+   main reason: stock is built up before promotions and before the announced S2 outage.
+2. **Cost trade-off.** Net cost is 8.5% below the standard rule but 8.0% above the cheapest-supplier rule.
+   The agent holds about 40% more inventory and pays slightly more per unit. A cost-only manager would prefer
+   the cheapest-supplier rule. A manager who values availability (the stockout penalty already prices goodwill
+   at 20% of price plus lost margin) would prefer the agent. The agent is not a free win; it sits at a
+   different point on the cost and service curve.
+3. **Reflection ablation: no measurable benefit.** Without reflection the agent was as good or slightly better
+   on stockouts, and the net-cost difference changes sign across seeds. Likely reasons:
+   (a) the system prompt and the prefetched context already contain the information the lessons repeat
+   (events, lead times, supplier reliability);
+   (b) the lessons tend to push towards extra caution ("order earlier from S2"), which adds stock but does not
+   fix the remaining misses;
+   (c) three seeds with one LLM run each cannot separate a small effect from LLM run-to-run variance.
+   The honest conclusion is that, in this environment, reflection memory adds cost (about 20% more tokens)
+   without a detectable benefit. It should either be removed or redesigned, for example by storing
+   quantitative per-SKU corrections instead of free-text lessons.
+4. **Approvals.** About 56 orders per episode exceeded the $3,000 approval threshold. Most of these are
+   normal-sized orders for high-value SKUs, so the threshold is too low to be useful for a human reviewer. In a
+   real deployment it should scale with the SKU's typical order value.
+5. **LLM cost and efficiency.** About 34 calls, 75k input and 76k output tokens per 90-day episode, about
+   US$0.30 on gemini-3.5-flash. Exception-based monitoring means the model is called only on review days with
+   flagged SKUs, about 25 sessions in 90 days.
 
 ## 7. Limitations and honest caveats
 
@@ -153,6 +193,7 @@ Report the numbers as they come out, including any metric where the agent is wor
 
 - A stronger optimisation baseline (for example a tuned (s, S) policy or a lookahead heuristic that also
   reads events), to measure how much of the agent's gain comes from *reading events* rather than *reasoning*.
-- Ablations: no reflection, no event tool, a smaller model.
+- More ablations: no event tool, a smaller model, and several LLM runs per seed to measure LLM variance.
+- A redesigned memory (numeric per-SKU corrections) and a re-test of whether memory helps.
 - Multi-echelon (several warehouses) and a negotiation agent for supplier quotes.
 - Tracing dashboards (OpenTelemetry) and cost per decision.

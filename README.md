@@ -56,15 +56,27 @@ flowchart LR
 
 Three seeds x 90 days, 8 SKUs, 4 promotions and 2 supplier disruptions per seed. Mean ± std across seeds.
 
-| Metric | (s,Q) standard supplier | (s,Q) cheapest supplier | Agent |
-|---|---|---|---|
-| Fill rate | 97.0% ± 1.1% | 95.7% ± 0.4% | *pending* |
-| Stockout rate (lost/demand) | 3.02% ± 1.09% | 4.31% ± 0.43% | *pending* |
-| Net cost ($) | 495,282 ± 76,516 | 419,349 ± 64,721 | *pending* |
-| Stockout penalty ($) | 17,898 ± 5,889 | 25,791 ± 1,442 | *pending* |
-| Purchase orders | 59 ± 4 | 63 ± 5 | *pending* |
+| Metric | (s,Q) standard supplier | (s,Q) cheapest supplier | Agent | Agent, no reflection |
+|---|---|---|---|---|
+| Fill rate | 97.0% ± 1.1% | 95.7% ± 0.4% | 99.2% ± 0.7% | 99.7% ± 0.2% |
+| Stockout rate (lost/demand) | 3.02% ± 1.09% | 4.31% ± 0.43% | 0.84% ± 0.69% | 0.28% ± 0.18% |
+| Net cost ($) | 495,282 ± 76,516 | 419,349 ± 64,721 | 453,053 ± 68,775 | 449,957 ± 54,326 |
+| Stockout penalty ($) | 17,898 ± 5,889 | 25,791 ± 1,442 | 3,777 ± 3,069 | 1,309 ± 939 |
+| Holding cost ($) | 2,952 ± 454 | 3,148 ± 303 | 4,267 ± 708 | 4,320 ± 590 |
+| Purchase orders | 59 ± 4 | 63 ± 5 | 64 ± 2 | 63 ± 2 |
 
-Full table: [`results/summary.md`](results/summary.md). Agent results will be added after the evaluation run.
+What the numbers say:
+- **Stockouts:** the agent loses 72% less demand than the standard (s,Q) rule and 80% less than the
+  cheapest-supplier rule, because it reads promotions and supplier disruptions before they happen.
+- **Cost:** the agent's net cost is 8.5% lower than the standard rule but **8.0% higher than the
+  cheapest-supplier rule**. It buys more safety stock and sometimes uses faster, pricier suppliers. Fewer
+  stockouts are paid for with purchase and holding cost.
+- **Reflection did not help.** The no-reflection ablation did as well or slightly better on every metric. With
+  three seeds and one LLM run per seed the gap is within run-to-run noise, but there is no evidence that the
+  lessons improve decisions. Possible reasons are in the project report.
+- **LLM cost:** about 34 Gemini calls and 150k tokens per 90-day episode, about US$0.30 with gemini-3.5-flash.
+
+Full table: [`results/summary.md`](results/summary.md). Per-run JSON with every decision is in `results/runs/`.
 
 ## Setup (Windows / macOS / Linux)
 

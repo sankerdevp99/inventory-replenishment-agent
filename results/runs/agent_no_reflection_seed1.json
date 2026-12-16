@@ -1,0 +1,2913 @@
+{
+ "policy": "agent_no_reflection",
+ "seed": 1,
+ "kpis": {
+  "days": 90,
+  "demand_units": 17531,
+  "fill_rate": 0.9993,
+  "lost_units": 12,
+  "stockout_rate": 0.0007,
+  "stockout_sku_days_pct": 0.42,
+  "purchase_cost": 641978.48,
+  "ordering_cost": 2440.0,
+  "holding_cost": 4973.84,
+  "stockout_penalty": 441.36,
+  "ending_inventory_value": 137713.54,
+  "net_cost": 512120.13,
+  "avg_inventory_value": 67238.89,
+  "n_purchase_orders": 61
+ },
+ "agent_stats": {
+  "sessions": 28,
+  "proposals": 65,
+  "rejections": 1,
+  "approval_requests": 61,
+  "approvals_denied": 0,
+  "tool_calls": 65,
+  "tool_errors": 0,
+  "max_steps_hit": 0
+ },
+ "llm_usage": {
+  "calls": 29,
+  "input_tokens": 57962,
+  "output_tokens": 58629,
+  "latency_s": 298.44,
+  "retries": 0,
+  "cache_hits": 8
+ },
+ "wall_time_s": 209.0,
+ "lessons_history": [],
+ "decision_log": [
+  {
+   "day": 1,
+   "flagged": [
+    {
+     "sku": "SKU05",
+     "days_of_cover": 14.5,
+     "reasons": [
+      "new promotion PROMO3 (x2.42 days 12-19)"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0001",
+     "sku": "SKU05",
+     "supplier": "S3",
+     "qty": 252,
+     "unit_price": 40.41,
+     "day_placed": 1,
+     "promised_day": 10,
+     "rationale": "Current stock gives 14.5 days cover, comfortably exceeding S3's 9-day lead time. Ordering from S3 for lowest unit price ($40.41), accounting for 8 days of PROMO3 uplift (x2.42 demand multiplier).",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU05: Proposing purchase order with supplier S3 (BulkValue, lead time 9 days, unit price $40.41) as current stock of 14.5 days easily covers the 9-day lead time. Included extra expected units of 134.96 to cover the 8 days of PROMO3 demand uplift (x2.42 multiplier).",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU05",
+      "target_cover_days": 14,
+      "supplier_id": "S3",
+      "extra_expected_units": 134.96,
+      "rationale": "Current stock gives 14.5 days cover, comfortably exceeding S3's 9-day lead time. Ordering from S3 for lowest unit price ($40.41), accounting for 8 days of PROMO3 uplift (x2.42 demand multiplier)."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P001-1",
+       "sku": "SKU05",
+       "supplier_id": "S3",
+       "qty": 252,
+       "rationale": "Current stock gives 14.5 days cover, comfortably exceeding S3's 9-day lead time. Ordering from S3 for lowest unit price ($40.41), accounting for 8 days of PROMO3 uplift (x2.42 demand multiplier).",
+       "order_value": 10183.22,
+       "cover_days_after": 35.7,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 3,
+   "flagged": [
+    {
+     "sku": "SKU01",
+     "days_of_cover": 10.8,
+     "reasons": [
+      "low cover: 10.8 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU02",
+     "days_of_cover": 9.7,
+     "reasons": [
+      "low cover: 9.7 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU04",
+     "days_of_cover": 10.5,
+     "reasons": [
+      "low cover: 10.5 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU06",
+     "days_of_cover": 9.6,
+     "reasons": [
+      "low cover: 9.6 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU08",
+     "days_of_cover": 11.1,
+     "reasons": [
+      "low cover: 11.1 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0002",
+     "sku": "SKU01",
+     "supplier": "S3",
+     "qty": 388,
+     "unit_price": 23.16,
+     "day_placed": 3,
+     "promised_day": 12,
+     "rationale": "Inventory cover (10.8 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0003",
+     "sku": "SKU02",
+     "supplier": "S3",
+     "qty": 291,
+     "unit_price": 22.86,
+     "day_placed": 3,
+     "promised_day": 12,
+     "rationale": "Inventory cover (9.7 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0004",
+     "sku": "SKU04",
+     "supplier": "S3",
+     "qty": 323,
+     "unit_price": 29.15,
+     "day_placed": 3,
+     "promised_day": 12,
+     "rationale": "Inventory cover (10.5 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0005",
+     "sku": "SKU06",
+     "supplier": "S3",
+     "qty": 430,
+     "unit_price": 45.84,
+     "day_placed": 3,
+     "promised_day": 12,
+     "rationale": "Inventory cover (9.6 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0006",
+     "sku": "SKU08",
+     "supplier": "S3",
+     "qty": 317,
+     "unit_price": 48.74,
+     "day_placed": 3,
+     "promised_day": 12,
+     "rationale": "Inventory cover (11.1 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU01: Order placed with S3 (BulkValue, 9d lead time) for 14 days cover as inventory position (10.8 days) covers lead time and saves 12% on unit price.\nSKU02: Order placed with S3 (BulkValue, 9d lead time) for 14 days cover as inventory position (9.7 days) covers lead time and saves 12% on unit price.\nSKU04: Order placed with S3 (BulkValue, 9d lead time) for 14 days cover as inventory position (10.5 days) covers lead time and saves 12% on unit price.\nSKU06: Order placed with S3 (BulkValue, 9d lead time) for 14 days cover as inventory position (9.6 days) covers lead time and saves 12% on unit price.\nSKU08: Order placed with S3 (BulkValue, 9d lead time) for 14 days cover as inventory position (11.1 days) covers lead time and saves 12% on unit price.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 14,
+      "supplier_id": "S3",
+      "sku_id": "SKU01",
+      "rationale": "Inventory cover (10.8 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P003-1",
+       "sku": "SKU01",
+       "supplier_id": "S3",
+       "qty": 388,
+       "rationale": "Inventory cover (10.8 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+       "order_value": 8986.7,
+       "cover_days_after": 24.2,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S3",
+      "rationale": "Inventory cover (9.7 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+      "sku_id": "SKU02",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P003-2",
+       "sku": "SKU02",
+       "supplier_id": "S3",
+       "qty": 291,
+       "rationale": "Inventory cover (9.7 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+       "order_value": 6652.96,
+       "cover_days_after": 24.5,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU04",
+      "target_cover_days": 14,
+      "rationale": "Inventory cover (10.5 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P003-3",
+       "sku": "SKU04",
+       "supplier_id": "S3",
+       "qty": 323,
+       "rationale": "Inventory cover (10.5 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+       "order_value": 9416.87,
+       "cover_days_after": 24.2,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Inventory cover (9.6 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "sku_id": "SKU06"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P003-4",
+       "sku": "SKU06",
+       "supplier_id": "S3",
+       "qty": 430,
+       "rationale": "Inventory cover (9.6 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+       "order_value": 19710.86,
+       "cover_days_after": 24.1,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 14,
+      "sku_id": "SKU08",
+      "rationale": "Inventory cover (11.1 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P003-5",
+       "sku": "SKU08",
+       "supplier_id": "S3",
+       "qty": 317,
+       "rationale": "Inventory cover (11.1 days) exceeds S3 lead time (9 days); ordering from S3 to minimize unit cost (-12%) with 14 days target cover.",
+       "order_value": 15451.59,
+       "cover_days_after": 24.1,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 5,
+   "flagged": [
+    {
+     "sku": "SKU05",
+     "days_of_cover": 29.1,
+     "reasons": [
+      "new promotion PROMO4 (x2.38 days 18-23)"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0007",
+     "sku": "SKU05",
+     "supplier": "S3",
+     "qty": 169,
+     "unit_price": 40.41,
+     "day_placed": 5,
+     "promised_day": 14,
+     "rationale": "Placing order with cheapest supplier S3 (9-day lead time) to cover base demand and combined extra demand from PROMO3 (days 12-19, x2.42) and PROMO4 (days 18-23, x2.38) over 14 target cover days.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU05: Proposing order with supplier S3 (lead time 9 days) for 14 target cover days plus 243.5 extra expected units to cover upcoming PROMO3 and PROMO4 demand spikes.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Placing order with cheapest supplier S3 (9-day lead time) to cover base demand and combined extra demand from PROMO3 (days 12-19, x2.42) and PROMO4 (days 18-23, x2.38) over 14 target cover days.",
+      "target_cover_days": 14,
+      "extra_expected_units": 243.5,
+      "sku_id": "SKU05",
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P005-1",
+       "sku": "SKU05",
+       "supplier_id": "S3",
+       "qty": 169,
+       "rationale": "Placing order with cheapest supplier S3 (9-day lead time) to cover base demand and combined extra demand from PROMO3 (days 12-19, x2.42) and PROMO4 (days 18-23, x2.38) over 14 target cover days.",
+       "order_value": 6829.22,
+       "cover_days_after": 42.7,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 7,
+   "flagged": [
+    {
+     "sku": "SKU03",
+     "days_of_cover": 8.8,
+     "reasons": [
+      "low cover: 8.8 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU07",
+     "days_of_cover": 8.0,
+     "reasons": [
+      "low cover: 8.0 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0008",
+     "sku": "SKU03",
+     "supplier": "S2",
+     "qty": 198,
+     "unit_price": 18.78,
+     "day_placed": 7,
+     "promised_day": 12,
+     "rationale": "Current inventory covers 8.8 days, which is enough to comfortably cover S2's 5-day lead time. Ordering from S2 to restore cover to 14 days.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0009",
+     "sku": "SKU07",
+     "supplier": "S2",
+     "qty": 185,
+     "unit_price": 39.44,
+     "day_placed": 7,
+     "promised_day": 12,
+     "rationale": "Ordering 185 units from S2 (Standard) to maximize stock cover while remaining within the weekly budget limit of $88,279.86.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU03: 198 from S2 - Current inventory covers 8.8 days, which is enough to comfortably cover S2's 5-day lead time. Ordering from S2 to restore cover to 14 days.\nSKU07: 185 from S2 - Ordering 185 units from S2 (Standard) to maximize stock cover while remaining within the weekly budget limit of $88,279.86.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU03",
+      "supplier_id": "S2",
+      "target_cover_days": 14,
+      "rationale": "Current inventory covers 8.8 days, which is enough to comfortably cover S2's 5-day lead time. Ordering from S2 to restore cover to 14 days."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P007-1",
+       "sku": "SKU03",
+       "supplier_id": "S2",
+       "qty": 198,
+       "rationale": "Current inventory covers 8.8 days, which is enough to comfortably cover S2's 5-day lead time. Ordering from S2 to restore cover to 14 days.",
+       "order_value": 3718.44,
+       "cover_days_after": 20.4,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Current inventory covers 8.0 days, which is sufficient to cover S2's 5-day lead time without risk of stockout. Ordering from S2 to restore cover to 14 days.",
+      "target_cover_days": 14,
+      "sku_id": "SKU07",
+      "supplier_id": "S2"
+     },
+     "result": {
+      "status": "rejected",
+      "qty": 348,
+      "reasons": [
+       "7-day spend 94,672 would exceed budget 88,280"
+      ],
+      "hint": "fix the issue (e.g. smaller target_cover_days or another supplier) and propose again, or skip"
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S2",
+      "rationale": "Ordering 185 units from S2 (Standard) to maximize stock cover while remaining within the weekly budget limit of $88,279.86.",
+      "sku_id": "SKU07",
+      "qty": 185
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P007-2",
+       "sku": "SKU07",
+       "supplier_id": "S2",
+       "qty": 185,
+       "rationale": "Ordering 185 units from S2 (Standard) to maximize stock cover while remaining within the weekly budget limit of $88,279.86.",
+       "order_value": 7296.4,
+       "cover_days_after": 14.5,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 10,
+   "flagged": [
+    {
+     "sku": "SKU07",
+     "days_of_cover": 11.8,
+     "reasons": [
+      "low cover: 11.8 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0010",
+     "sku": "SKU07",
+     "supplier": "S3",
+     "qty": 339,
+     "unit_price": 34.71,
+     "day_placed": 10,
+     "promised_day": 19,
+     "rationale": "Inventory position covers 11.8 days, which comfortably covers S3's 9-day lead time (plus buffer for delays). S3 offers the lowest unit cost ($34.71).",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU07: 339 from S3 - Inventory position covers 11.8 days, which comfortably covers S3's 9-day lead time (plus buffer for delays). S3 offers the lowest unit cost ($34.71).",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "service_level": 0.95,
+      "sku_id": "SKU07",
+      "rationale": "Inventory position covers 11.8 days, which comfortably covers S3's 9-day lead time (plus buffer for delays). S3 offers the lowest unit cost ($34.71)."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P010-1",
+       "sku": "SKU07",
+       "supplier_id": "S3",
+       "qty": 339,
+       "rationale": "Inventory position covers 11.8 days, which comfortably covers S3's 9-day lead time (plus buffer for delays). S3 offers the lowest unit cost ($34.71).",
+       "order_value": 11765.74,
+       "cover_days_after": 24.2,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 11,
+   "flagged": [
+    {
+     "sku": "SKU04",
+     "days_of_cover": 17.6,
+     "reasons": [
+      "new promotion PROMO1 (x2.32 days 22-26)"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0011",
+     "sku": "SKU04",
+     "supplier": "S3",
+     "qty": 289,
+     "unit_price": 29.15,
+     "day_placed": 11,
+     "promised_day": 20,
+     "rationale": "Ordering from S3 to cover standard demand plus PROMO1 uplift (days 22-26). 9-day lead time arrives on day 20, safely ahead of promo start.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU04: Placing a purchase order with S3 for 14 days cover plus 147.71 promo uplift units, as S3's 9-day lead time delivers on Day 20, safely ahead of PROMO1 (Days 22\u201326).",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU04",
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "extra_expected_units": 147.71,
+      "rationale": "Ordering from S3 to cover standard demand plus PROMO1 uplift (days 22-26). 9-day lead time arrives on day 20, safely ahead of promo start."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P011-1",
+       "sku": "SKU04",
+       "supplier_id": "S3",
+       "qty": 289,
+       "rationale": "Ordering from S3 to cover standard demand plus PROMO1 uplift (days 22-26). 9-day lead time arrives on day 20, safely ahead of promo start.",
+       "order_value": 8425.62,
+       "cover_days_after": 30.5,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 14,
+   "flagged": [
+    {
+     "sku": "SKU08",
+     "days_of_cover": 11.5,
+     "reasons": [
+      "low cover: 11.5 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0012",
+     "sku": "SKU08",
+     "supplier": "S3",
+     "qty": 333,
+     "unit_price": 48.74,
+     "day_placed": 14,
+     "promised_day": 23,
+     "rationale": "Current cover of 11.5 days is sufficient to cover S3's 9-day lead time plus safety margin. Ordering from S3 minimizes unit cost ($48.74 vs $55.39 list price).",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU08: 333 from S3 - Current cover of 11.5 days is sufficient to cover S3's 9-day lead time plus safety margin. Ordering from S3 minimizes unit cost ($48.74 vs $55.39 list price).",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 14,
+      "sku_id": "SKU08",
+      "supplier_id": "S3",
+      "rationale": "Current cover of 11.5 days is sufficient to cover S3's 9-day lead time plus safety margin. Ordering from S3 minimizes unit cost ($48.74 vs $55.39 list price)."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P014-1",
+       "sku": "SKU08",
+       "supplier_id": "S3",
+       "qty": 333,
+       "rationale": "Current cover of 11.5 days is sufficient to cover S3's 9-day lead time plus safety margin. Ordering from S3 minimizes unit cost ($48.74 vs $55.39 list price).",
+       "order_value": 16231.49,
+       "cover_days_after": 24.2,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 17,
+   "flagged": [
+    {
+     "sku": "SKU03",
+     "days_of_cover": 9.4,
+     "reasons": [
+      "low cover: 9.4 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0013",
+     "sku": "SKU03",
+     "supplier": "S2",
+     "qty": 187,
+     "unit_price": 18.78,
+     "day_placed": 17,
+     "promised_day": 22,
+     "rationale": "SKU03 has 9.4 days of cover. S2 (5 days lead time, $18.78 unit price) is chosen because 9.4 days cover provides a safe 4.4-day buffer over S2's lead time, whereas S3's 9-day lead time carries high stockout risk from minor delays.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU03: Ordering from S2 (Standard, 5-day lead time) with 14 target cover days, as 9.4 days of current cover provides safe buffer for S2's lead time whereas S3's 9-day lead time leaves almost no buffer for delays.\n\n",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S2",
+      "target_cover_days": 14,
+      "sku_id": "SKU03",
+      "rationale": "SKU03 has 9.4 days of cover. S2 (5 days lead time, $18.78 unit price) is chosen because 9.4 days cover provides a safe 4.4-day buffer over S2's lead time, whereas S3's 9-day lead time carries high stockout risk from minor delays."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P017-1",
+       "sku": "SKU03",
+       "supplier_id": "S2",
+       "qty": 187,
+       "rationale": "SKU03 has 9.4 days of cover. S2 (5 days lead time, $18.78 unit price) is chosen because 9.4 days cover provides a safe 4.4-day buffer over S2's lead time, whereas S3's 9-day lead time carries high stockout risk from minor delays.",
+       "order_value": 3511.86,
+       "cover_days_after": 19.8,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 20,
+   "flagged": [
+    {
+     "sku": "SKU05",
+     "days_of_cover": 3.4,
+     "reasons": [
+      "low cover: 3.4 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0014",
+     "sku": "SKU05",
+     "supplier": "S1",
+     "qty": 534,
+     "unit_price": 51.43,
+     "day_placed": 20,
+     "promised_day": 22,
+     "rationale": "Low cover (3.4 normal days / ~1.4 promo days); fast supplier S1 (2-day lead time) selected to prevent imminent stockout during the ongoing promotion (days 18-23).",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU05: 534 from S1 - Low cover (3.4 normal days / ~1.4 promo days); fast supplier S1 (2-day lead time) selected to prevent imminent stockout during the ongoing promotion (days 18-23).",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "extra_expected_units": 158.09,
+      "sku_id": "SKU05",
+      "rationale": "Low cover (3.4 normal days / ~1.4 promo days); fast supplier S1 (2-day lead time) selected to prevent imminent stockout during the ongoing promotion (days 18-23).",
+      "supplier_id": "S1",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P020-1",
+       "sku": "SKU05",
+       "supplier_id": "S1",
+       "qty": 534,
+       "rationale": "Low cover (3.4 normal days / ~1.4 promo days); fast supplier S1 (2-day lead time) selected to prevent imminent stockout during the ongoing promotion (days 18-23).",
+       "order_value": 27463.83,
+       "cover_days_after": 22.1,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 21,
+   "flagged": [
+    {
+     "sku": "SKU01",
+     "days_of_cover": 7.9,
+     "reasons": [
+      "low cover: 7.9 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU02",
+     "days_of_cover": 10.6,
+     "reasons": [
+      "low cover: 10.6 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU06",
+     "days_of_cover": 11.2,
+     "reasons": [
+      "low cover: 11.2 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0015",
+     "sku": "SKU01",
+     "supplier": "S2",
+     "qty": 322,
+     "unit_price": 26.32,
+     "day_placed": 21,
+     "promised_day": 26,
+     "rationale": "Days of cover (7.9d) is greater than S2 lead time (5d), so ordering from S2 (Standard) ensures delivery before stockout at list price.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0016",
+     "sku": "SKU02",
+     "supplier": "S3",
+     "qty": 234,
+     "unit_price": 22.86,
+     "day_placed": 21,
+     "promised_day": 30,
+     "rationale": "Days of cover (10.6d) exceeds S3 lead time (9d), allowing us to utilize S3 for maximum cost savings.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0017",
+     "sku": "SKU06",
+     "supplier": "S3",
+     "qty": 335,
+     "unit_price": 45.84,
+     "day_placed": 21,
+     "promised_day": 30,
+     "rationale": "Days of cover (11.2d) exceeds S3 lead time (9d), allowing us to utilize S3 for maximum cost savings.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU01: 322 from S2 - Days of cover (7.9d) is greater than S2 lead time (5d), so ordering from S2 (Standard) ensures delivery before stockout at list price.\nSKU02: 234 from S3 - Days of cover (10.6d) exceeds S3 lead time (9d), allowing us to utilize S3 for maximum cost savings.\nSKU06: 335 from S3 - Days of cover (11.2d) exceeds S3 lead time (9d), allowing us to utilize S3 for maximum cost savings.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S2",
+      "sku_id": "SKU01",
+      "target_cover_days": 14,
+      "rationale": "Days of cover (7.9d) is greater than S2 lead time (5d), so ordering from S2 (Standard) ensures delivery before stockout at list price."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P021-1",
+       "sku": "SKU01",
+       "supplier_id": "S2",
+       "qty": 322,
+       "rationale": "Days of cover (7.9d) is greater than S2 lead time (5d), so ordering from S2 (Standard) ensures delivery before stockout at list price.",
+       "order_value": 8475.04,
+       "cover_days_after": 20.1,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 14,
+      "sku_id": "SKU02",
+      "supplier_id": "S3",
+      "rationale": "Days of cover (10.6d) exceeds S3 lead time (9d), allowing us to utilize S3 for maximum cost savings."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P021-2",
+       "sku": "SKU02",
+       "supplier_id": "S3",
+       "qty": 234,
+       "rationale": "Days of cover (10.6d) exceeds S3 lead time (9d), allowing us to utilize S3 for maximum cost savings.",
+       "order_value": 5349.8,
+       "cover_days_after": 24.3,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Days of cover (11.2d) exceeds S3 lead time (9d), allowing us to utilize S3 for maximum cost savings.",
+      "target_cover_days": 14,
+      "supplier_id": "S3",
+      "sku_id": "SKU06"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P021-3",
+       "sku": "SKU06",
+       "supplier_id": "S3",
+       "qty": 335,
+       "rationale": "Days of cover (11.2d) exceeds S3 lead time (9d), allowing us to utilize S3 for maximum cost savings.",
+       "order_value": 15356.13,
+       "cover_days_after": 24.3,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 24,
+   "flagged": [
+    {
+     "sku": "SKU04",
+     "days_of_cover": 12.0,
+     "reasons": [
+      "low cover: 12.0 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU07",
+     "days_of_cover": 8.1,
+     "reasons": [
+      "low cover: 8.1 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0018",
+     "sku": "SKU04",
+     "supplier": "S2",
+     "qty": 308,
+     "unit_price": 33.13,
+     "day_placed": 24,
+     "promised_day": 29,
+     "rationale": "Ordering from S2 (5-day lead time) as current 12 days of cover easily covers S2 lead time plus potential delays, accounting for 3 remaining days of PROMO1 uplift.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0019",
+     "sku": "SKU07",
+     "supplier": "S2",
+     "qty": 348,
+     "unit_price": 39.44,
+     "day_placed": 24,
+     "promised_day": 29,
+     "rationale": "Ordering from S2 (5-day lead time) as 8.1 days of cover safely covers the 5-day lead time plus potential delay, avoiding higher S1 costs.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU04: 308 from S2 - Ordering from S2 (5-day lead time) as current 12 days of cover easily covers S2 lead time plus potential delays, accounting for 3 remaining days of PROMO1 uplift.\nSKU07: 348 from S2 - Ordering from S2 (5-day lead time) as 8.1 days of cover safely covers the 5-day lead time plus potential delay, avoiding higher S1 costs.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Ordering from S2 (5-day lead time) as current 12 days of cover easily covers S2 lead time plus potential delays, accounting for 3 remaining days of PROMO1 uplift.",
+      "sku_id": "SKU04",
+      "extra_expected_units": 106.4,
+      "target_cover_days": 14,
+      "supplier_id": "S2"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P024-1",
+       "sku": "SKU04",
+       "supplier_id": "S2",
+       "qty": 308,
+       "rationale": "Ordering from S2 (5-day lead time) as current 12 days of cover easily covers S2 lead time plus potential delays, accounting for 3 remaining days of PROMO1 uplift.",
+       "order_value": 10204.04,
+       "cover_days_after": 23.4,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S2",
+      "rationale": "Ordering from S2 (5-day lead time) as 8.1 days of cover safely covers the 5-day lead time plus potential delay, avoiding higher S1 costs.",
+      "target_cover_days": 14,
+      "sku_id": "SKU07"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P024-2",
+       "sku": "SKU07",
+       "supplier_id": "S2",
+       "qty": 348,
+       "rationale": "Ordering from S2 (5-day lead time) as 8.1 days of cover safely covers the 5-day lead time plus potential delay, avoiding higher S1 costs.",
+       "order_value": 13725.12,
+       "cover_days_after": 19.7,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 28,
+   "flagged": [
+    {
+     "sku": "SKU01",
+     "days_of_cover": 11.0,
+     "reasons": [
+      "low cover: 11.0 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU03",
+     "days_of_cover": 9.4,
+     "reasons": [
+      "low cover: 9.4 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU08",
+     "days_of_cover": 11.8,
+     "reasons": [
+      "low cover: 11.8 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0020",
+     "sku": "SKU01",
+     "supplier": "S3",
+     "qty": 378,
+     "unit_price": 23.16,
+     "day_placed": 28,
+     "promised_day": 37,
+     "rationale": "Order SKU01 from S3 (BulkValue); current cover of 11.0 days exceeds the 9-day lead time with sufficient margin.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0021",
+     "sku": "SKU03",
+     "supplier": "S2",
+     "qty": 189,
+     "unit_price": 18.78,
+     "day_placed": 28,
+     "promised_day": 33,
+     "rationale": "Order SKU03 from S2 (Standard); current cover of 9.4 days is too close to S3's 9-day lead time to absorb potential delays, so S2's 5-day lead time is safer.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0022",
+     "sku": "SKU08",
+     "supplier": "S3",
+     "qty": 304,
+     "unit_price": 48.74,
+     "day_placed": 28,
+     "promised_day": 37,
+     "rationale": "Order SKU08 from S3 (BulkValue); current cover of 11.8 days comfortably covers the 9-day lead time plus potential delay buffers.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU01: 378 from S3 - Order SKU01 from S3 (BulkValue); current cover of 11.0 days exceeds the 9-day lead time with sufficient margin.\nSKU03: 189 from S2 - Order SKU03 from S2 (Standard); current cover of 9.4 days is too close to S3's 9-day lead time to absorb potential delays, so S2's 5-day lead time is safer.\nSKU08: 304 from S3 - Order SKU08 from S3 (BulkValue); current cover of 11.8 days comfortably covers the 9-day lead time plus potential delay buffers.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 14,
+      "sku_id": "SKU01",
+      "supplier_id": "S3",
+      "rationale": "Order SKU01 from S3 (BulkValue); current cover of 11.0 days exceeds the 9-day lead time with sufficient margin."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P028-1",
+       "sku": "SKU01",
+       "supplier_id": "S3",
+       "qty": 378,
+       "rationale": "Order SKU01 from S3 (BulkValue); current cover of 11.0 days exceeds the 9-day lead time with sufficient margin.",
+       "order_value": 8755.08,
+       "cover_days_after": 23.9,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S2",
+      "rationale": "Order SKU03 from S2 (Standard); current cover of 9.4 days is too close to S3's 9-day lead time to absorb potential delays, so S2's 5-day lead time is safer.",
+      "sku_id": "SKU03",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P028-2",
+       "sku": "SKU03",
+       "supplier_id": "S2",
+       "qty": 189,
+       "rationale": "Order SKU03 from S2 (Standard); current cover of 9.4 days is too close to S3's 9-day lead time to absorb potential delays, so S2's 5-day lead time is safer.",
+       "order_value": 3549.42,
+       "cover_days_after": 20.3,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 14,
+      "rationale": "Order SKU08 from S3 (BulkValue); current cover of 11.8 days comfortably covers the 9-day lead time plus potential delay buffers.",
+      "supplier_id": "S3",
+      "sku_id": "SKU08"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P028-3",
+       "sku": "SKU08",
+       "supplier_id": "S3",
+       "qty": 304,
+       "rationale": "Order SKU08 from S3 (BulkValue); current cover of 11.8 days comfortably covers the 9-day lead time plus potential delay buffers.",
+       "order_value": 14817.93,
+       "cover_days_after": 24.1,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 31,
+   "flagged": [
+    {
+     "sku": "SKU02",
+     "days_of_cover": 10.8,
+     "reasons": [
+      "low cover: 10.8 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU04",
+     "days_of_cover": 10.9,
+     "reasons": [
+      "low cover: 10.9 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU07",
+     "days_of_cover": 11.5,
+     "reasons": [
+      "low cover: 11.5 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0023",
+     "sku": "SKU02",
+     "supplier": "S3",
+     "qty": 268,
+     "unit_price": 22.86,
+     "day_placed": 31,
+     "promised_day": 40,
+     "rationale": "Current inventory of 10.8 days covers S3's 9-day lead time with safety margin. Ordering from S3 minimizes unit cost.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0024",
+     "sku": "SKU04",
+     "supplier": "S3",
+     "qty": 487,
+     "unit_price": 29.15,
+     "day_placed": 31,
+     "promised_day": 40,
+     "rationale": "Current cover of 10.9 days safely covers S3's 9-day lead time. S3 offers the best unit price.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0025",
+     "sku": "SKU07",
+     "supplier": "S3",
+     "qty": 400,
+     "unit_price": 34.71,
+     "day_placed": 31,
+     "promised_day": 40,
+     "rationale": "Current cover of 11.5 days safely covers S3's 9-day lead time. S3 provides the lowest unit price.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU02: Proposing order with S3 (BulkValue) for 14 target cover days; current inventory (10.8 days) comfortably covers S3's 9-day lead time while minimizing unit cost.\nSKU04: Proposing order with S3 (BulkValue) for 14 target cover days; 10.9 days of cover provides adequate buffer for S3's 9-day lead time.\nSKU07: Proposing order with S3 (BulkValue) for 14 target cover days; 11.5 days of cover easily covers S3's 9-day lead time to secure maximum cost savings.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU02",
+      "supplier_id": "S3",
+      "rationale": "Current inventory of 10.8 days covers S3's 9-day lead time with safety margin. Ordering from S3 minimizes unit cost.",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P031-1",
+       "sku": "SKU02",
+       "supplier_id": "S3",
+       "qty": 268,
+       "rationale": "Current inventory of 10.8 days covers S3's 9-day lead time with safety margin. Ordering from S3 minimizes unit cost.",
+       "order_value": 6127.12,
+       "cover_days_after": 24.2,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU04",
+      "target_cover_days": 14,
+      "rationale": "Current cover of 10.9 days safely covers S3's 9-day lead time. S3 offers the best unit price.",
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P031-2",
+       "sku": "SKU04",
+       "supplier_id": "S3",
+       "qty": 487,
+       "rationale": "Current cover of 10.9 days safely covers S3's 9-day lead time. S3 offers the best unit price.",
+       "order_value": 14198.19,
+       "cover_days_after": 25.1,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU07",
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "rationale": "Current cover of 11.5 days safely covers S3's 9-day lead time. S3 provides the lowest unit price."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P031-3",
+       "sku": "SKU07",
+       "supplier_id": "S3",
+       "qty": 400,
+       "rationale": "Current cover of 11.5 days safely covers S3's 9-day lead time. S3 provides the lowest unit price.",
+       "order_value": 13882.88,
+       "cover_days_after": 24.0,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 35,
+   "flagged": [
+    {
+     "sku": "SKU06",
+     "days_of_cover": 10.7,
+     "reasons": [
+      "low cover: 10.7 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0026",
+     "sku": "SKU06",
+     "supplier": "S3",
+     "qty": 329,
+     "unit_price": 45.84,
+     "day_placed": 35,
+     "promised_day": 44,
+     "rationale": "S3 selected as current inventory (10.7 days of cover) covers S3's 9-day lead time without stockouts, securing a 12% price discount.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU06: 329 from S3 - S3 selected as current inventory (10.7 days of cover) covers S3's 9-day lead time without stockouts, securing a 12% price discount.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU06",
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "rationale": "S3 selected as current inventory (10.7 days of cover) covers S3's 9-day lead time without stockouts, securing a 12% price discount."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P035-1",
+       "sku": "SKU06",
+       "supplier_id": "S3",
+       "qty": 329,
+       "rationale": "S3 selected as current inventory (10.7 days of cover) covers S3's 9-day lead time without stockouts, securing a 12% price discount.",
+       "order_value": 15081.1,
+       "cover_days_after": 23.9,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 38,
+   "flagged": [
+    {
+     "sku": "SKU03",
+     "days_of_cover": 10.0,
+     "reasons": [
+      "low cover: 10.0 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU08",
+     "days_of_cover": 11.2,
+     "reasons": [
+      "low cover: 11.2 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0027",
+     "sku": "SKU03",
+     "supplier": "S2",
+     "qty": 168,
+     "unit_price": 18.78,
+     "day_placed": 38,
+     "promised_day": 43,
+     "rationale": "Inventory cover of 10.0 days provides ample buffer for S2 lead time of 5 days, avoiding delay risk of S3.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0028",
+     "sku": "SKU08",
+     "supplier": "S3",
+     "qty": 352,
+     "unit_price": 48.74,
+     "day_placed": 38,
+     "promised_day": 47,
+     "rationale": "Inventory cover of 11.2 days exceeds S3 lead time of 9 days with buffer; S3 provides lowest unit price ($48.74).",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU03: 168 from S2 - Inventory cover of 10.0 days provides ample buffer for S2 lead time of 5 days, avoiding delay risk of S3.\nSKU08: 352 from S3 - Inventory cover of 11.2 days exceeds S3 lead time of 9 days with buffer; S3 provides lowest unit price ($48.74).",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Inventory cover of 10.0 days provides ample buffer for S2 lead time of 5 days, avoiding delay risk of S3.",
+      "target_cover_days": 14,
+      "supplier_id": "S2",
+      "sku_id": "SKU03"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P038-1",
+       "sku": "SKU03",
+       "supplier_id": "S2",
+       "qty": 168,
+       "rationale": "Inventory cover of 10.0 days provides ample buffer for S2 lead time of 5 days, avoiding delay risk of S3.",
+       "order_value": 3155.04,
+       "cover_days_after": 19.7,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU08",
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "rationale": "Inventory cover of 11.2 days exceeds S3 lead time of 9 days with buffer; S3 provides lowest unit price ($48.74)."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P038-2",
+       "sku": "SKU08",
+       "supplier_id": "S3",
+       "qty": 352,
+       "rationale": "Inventory cover of 11.2 days exceeds S3 lead time of 9 days with buffer; S3 provides lowest unit price ($48.74).",
+       "order_value": 17157.61,
+       "cover_days_after": 24.2,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 45,
+   "flagged": [
+    {
+     "sku": "SKU01",
+     "days_of_cover": 10.8,
+     "reasons": [
+      "low cover: 10.8 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU02",
+     "days_of_cover": 11.3,
+     "reasons": [
+      "low cover: 11.3 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU07",
+     "days_of_cover": 9.3,
+     "reasons": [
+      "low cover: 9.3 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0029",
+     "sku": "SKU01",
+     "supplier": "S3",
+     "qty": 331,
+     "unit_price": 23.16,
+     "day_placed": 45,
+     "promised_day": 54,
+     "rationale": "Current cover of 10.8 days is sufficient to buffer S3's 9-day lead time; selecting S3 for optimal purchase cost.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0030",
+     "sku": "SKU02",
+     "supplier": "S3",
+     "qty": 253,
+     "unit_price": 22.86,
+     "day_placed": 45,
+     "promised_day": 54,
+     "rationale": "Current cover of 11.3 days easily covers S3's 9-day lead time; selecting S3 for cost efficiency.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0031",
+     "sku": "SKU07",
+     "supplier": "S2",
+     "qty": 330,
+     "unit_price": 39.44,
+     "day_placed": 45,
+     "promised_day": 50,
+     "rationale": "Current cover of 9.3 days does not leave enough buffer for S3's 9-day lead time against potential delays; selecting S2 (5-day lead time) for reliable replenishment.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU01: 331 from S3 - Current cover of 10.8 days is sufficient to buffer S3's 9-day lead time; selecting S3 for optimal purchase cost.\nSKU02: 253 from S3 - Current cover of 11.3 days easily covers S3's 9-day lead time; selecting S3 for cost efficiency.\nSKU07: 330 from S2 - Current cover of 9.3 days does not leave enough buffer for S3's 9-day lead time against potential delays; selecting S2 (5-day lead time) for reliable replenishment.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU01",
+      "rationale": "Current cover of 10.8 days is sufficient to buffer S3's 9-day lead time; selecting S3 for optimal purchase cost.",
+      "target_cover_days": 14,
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P045-1",
+       "sku": "SKU01",
+       "supplier_id": "S3",
+       "qty": 331,
+       "rationale": "Current cover of 10.8 days is sufficient to buffer S3's 9-day lead time; selecting S3 for optimal purchase cost.",
+       "order_value": 7666.49,
+       "cover_days_after": 24.5,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU02",
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "rationale": "Current cover of 11.3 days easily covers S3's 9-day lead time; selecting S3 for cost efficiency."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P045-2",
+       "sku": "SKU02",
+       "supplier_id": "S3",
+       "qty": 253,
+       "rationale": "Current cover of 11.3 days easily covers S3's 9-day lead time; selecting S3 for cost efficiency.",
+       "order_value": 5784.19,
+       "cover_days_after": 24.6,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 14,
+      "supplier_id": "S2",
+      "sku_id": "SKU07",
+      "rationale": "Current cover of 9.3 days does not leave enough buffer for S3's 9-day lead time against potential delays; selecting S2 (5-day lead time) for reliable replenishment."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P045-3",
+       "sku": "SKU07",
+       "supplier_id": "S2",
+       "qty": 330,
+       "rationale": "Current cover of 9.3 days does not leave enough buffer for S3's 9-day lead time against potential delays; selecting S2 (5-day lead time) for reliable replenishment.",
+       "order_value": 13015.2,
+       "cover_days_after": 19.4,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 47,
+   "flagged": [
+    {
+     "sku": "SKU01",
+     "days_of_cover": 21.0,
+     "reasons": [
+      "new promotion PROMO2 (x2.4 days 57-64)"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0032",
+     "sku": "SKU01",
+     "supplier": "S3",
+     "qty": 343,
+     "unit_price": 23.16,
+     "day_placed": 47,
+     "promised_day": 56,
+     "rationale": "Order SKU01 from S3 (9-day lead time, arriving day 56) to cover upcoming promo PROMO2 (days 57-64, 2.4x demand multiplier = 281 extra units) and post-promo demand at the best unit price ($23.16).",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU01: 343 from S3 - Order SKU01 from S3 (9-day lead time, arriving day 56) to cover upcoming promo PROMO2 (days 57-64, 2.4x demand multiplier = 281 extra units) and post-promo demand at the best unit price ($23.16).",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU01",
+      "rationale": "Order SKU01 from S3 (9-day lead time, arriving day 56) to cover upcoming promo PROMO2 (days 57-64, 2.4x demand multiplier = 281 extra units) and post-promo demand at the best unit price ($23.16).",
+      "extra_expected_units": 281.23,
+      "supplier_id": "S3",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P047-1",
+       "sku": "SKU01",
+       "supplier_id": "S3",
+       "qty": 343,
+       "rationale": "Order SKU01 from S3 (9-day lead time, arriving day 56) to cover upcoming promo PROMO2 (days 57-64, 2.4x demand multiplier = 281 extra units) and post-promo demand at the best unit price ($23.16).",
+       "order_value": 7944.43,
+       "cover_days_after": 34.7,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 49,
+   "flagged": [
+    {
+     "sku": "SKU03",
+     "days_of_cover": 12.0,
+     "reasons": [
+      "low cover: 12.0 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU05",
+     "days_of_cover": 10.0,
+     "reasons": [
+      "low cover: 10.0 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU06",
+     "days_of_cover": 9.4,
+     "reasons": [
+      "low cover: 9.4 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0033",
+     "sku": "SKU03",
+     "supplier": "S3",
+     "qty": 187,
+     "unit_price": 16.53,
+     "day_placed": 49,
+     "promised_day": 58,
+     "rationale": "Current cover of 12.0 days exceeds S3 lead time of 9 days with sufficient buffer; ordering from S3 for lowest unit cost.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0034",
+     "sku": "SKU05",
+     "supplier": "S2",
+     "qty": 165,
+     "unit_price": 45.92,
+     "day_placed": 49,
+     "promised_day": 54,
+     "rationale": "Current cover of 10.0 days is too close to S3 9-day lead time to handle potential delays; ordering from S2 (5-day lead time) for cost-effective, safe cover.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0035",
+     "sku": "SKU06",
+     "supplier": "S2",
+     "qty": 266,
+     "unit_price": 52.09,
+     "day_placed": 49,
+     "promised_day": 54,
+     "rationale": "Current cover of 9.4 days is too close to S3 9-day lead time to handle potential delays; ordering from S2 (5-day lead time) for cost-effective, safe cover.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU03: 187 from S3 - Current cover of 12.0 days exceeds S3 lead time of 9 days with sufficient buffer; ordering from S3 for lowest unit cost.\nSKU05: 165 from S2 - Current cover of 10.0 days is too close to S3 9-day lead time to handle potential delays; ordering from S2 (5-day lead time) for cost-effective, safe cover.\nSKU06: 266 from S2 - Current cover of 9.4 days is too close to S3 9-day lead time to handle potential delays; ordering from S2 (5-day lead time) for cost-effective, safe cover.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU03",
+      "target_cover_days": 14,
+      "supplier_id": "S3",
+      "rationale": "Current cover of 12.0 days exceeds S3 lead time of 9 days with sufficient buffer; ordering from S3 for lowest unit cost."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P049-1",
+       "sku": "SKU03",
+       "supplier_id": "S3",
+       "qty": 187,
+       "rationale": "Current cover of 12.0 days exceeds S3 lead time of 9 days with sufficient buffer; ordering from S3 for lowest unit cost.",
+       "order_value": 3090.44,
+       "cover_days_after": 24.4,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S2",
+      "target_cover_days": 14,
+      "rationale": "Current cover of 10.0 days is too close to S3 9-day lead time to handle potential delays; ordering from S2 (5-day lead time) for cost-effective, safe cover.",
+      "sku_id": "SKU05"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P049-2",
+       "sku": "SKU05",
+       "supplier_id": "S2",
+       "qty": 165,
+       "rationale": "Current cover of 10.0 days is too close to S3 9-day lead time to handle potential delays; ordering from S2 (5-day lead time) for cost-effective, safe cover.",
+       "order_value": 7576.8,
+       "cover_days_after": 20.8,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Current cover of 9.4 days is too close to S3 9-day lead time to handle potential delays; ordering from S2 (5-day lead time) for cost-effective, safe cover.",
+      "supplier_id": "S2",
+      "sku_id": "SKU06",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P049-3",
+       "sku": "SKU06",
+       "supplier_id": "S2",
+       "qty": 266,
+       "rationale": "Current cover of 9.4 days is too close to S3 9-day lead time to handle potential delays; ordering from S2 (5-day lead time) for cost-effective, safe cover.",
+       "order_value": 13855.94,
+       "cover_days_after": 19.9,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 52,
+   "flagged": [
+    {
+     "sku": "SKU02",
+     "days_of_cover": 17.6,
+     "reasons": [
+      "new disruption DISRUPT1 at S2 (unavailable, days 58-68)"
+     ]
+    },
+    {
+     "sku": "SKU04",
+     "days_of_cover": 14.4,
+     "reasons": [
+      "new disruption DISRUPT1 at S2 (unavailable, days 58-68)"
+     ]
+    },
+    {
+     "sku": "SKU05",
+     "days_of_cover": 17.0,
+     "reasons": [
+      "new disruption DISRUPT1 at S2 (unavailable, days 58-68)"
+     ]
+    },
+    {
+     "sku": "SKU06",
+     "days_of_cover": 17.4,
+     "reasons": [
+      "new disruption DISRUPT1 at S2 (unavailable, days 58-68)"
+     ]
+    },
+    {
+     "sku": "SKU07",
+     "days_of_cover": 11.8,
+     "reasons": [
+      "low cover: 11.8 days of inventory position",
+      "new disruption DISRUPT1 at S2 (unavailable, days 58-68)"
+     ]
+    },
+    {
+     "sku": "SKU08",
+     "days_of_cover": 10.7,
+     "reasons": [
+      "low cover: 10.7 days of inventory position",
+      "new disruption DISRUPT1 at S2 (unavailable, days 58-68)"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0036",
+     "sku": "SKU04",
+     "supplier": "S3",
+     "qty": 262,
+     "unit_price": 29.15,
+     "day_placed": 52,
+     "promised_day": 61,
+     "rationale": "Cover (14.4 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 to cover demand through the S2 disruption.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0037",
+     "sku": "SKU07",
+     "supplier": "S3",
+     "qty": 397,
+     "unit_price": 34.71,
+     "day_placed": 52,
+     "promised_day": 61,
+     "rationale": "Cover (11.8 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 before S2 disruption starts on day 58.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0038",
+     "sku": "SKU08",
+     "supplier": "S3",
+     "qty": 352,
+     "unit_price": 48.74,
+     "day_placed": 52,
+     "promised_day": 61,
+     "rationale": "Cover (10.7 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 before S2 disruption starts on day 58.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU04: 262 from S3 - Cover (14.4 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 to cover demand through the S2 disruption.\nSKU07: 397 from S3 - Cover (11.8 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 before S2 disruption starts on day 58.\nSKU08: 352 from S3 - Cover (10.7 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 before S2 disruption starts on day 58.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S3",
+      "sku_id": "SKU02",
+      "target_cover_days": 0,
+      "rationale": "Inventory position covers 17.6 days (until day 69.6), past the end of S2 disruption on day 68. No order needed."
+     },
+     "result": {
+      "status": "skipped",
+      "reason": "inventory position already covers the target",
+      "calculation": {
+       "sku": "SKU02",
+       "supplier_id": "S3",
+       "lead_days": 9,
+       "demand_over_lead_plus_cover": 177.5,
+       "extra_expected_units": 0.0,
+       "safety_stock": 20.9,
+       "inventory_position": 334,
+       "recommended_qty": 0,
+       "moq": 127,
+       "est_value": 0.0
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S3",
+      "sku_id": "SKU04",
+      "target_cover_days": 14,
+      "rationale": "Cover (14.4 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 to cover demand through the S2 disruption."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P052-1",
+       "sku": "SKU04",
+       "supplier_id": "S3",
+       "qty": 262,
+       "rationale": "Cover (14.4 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 to cover demand through the S2 disruption.",
+       "order_value": 7638.45,
+       "cover_days_after": 25.2,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 0,
+      "rationale": "Inventory position covers 17.0 days (until day 69.0), past the end of S2 disruption on day 68. No order needed.",
+      "sku_id": "SKU05",
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "skipped",
+      "reason": "inventory position already covers the target",
+      "calculation": {
+       "sku": "SKU05",
+       "supplier_id": "S3",
+       "lead_days": 9,
+       "demand_over_lead_plus_cover": 144.5,
+       "extra_expected_units": 0.0,
+       "safety_stock": 12.8,
+       "inventory_position": 266,
+       "recommended_qty": 0,
+       "moq": 90,
+       "est_value": 0.0
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 0,
+      "sku_id": "SKU06",
+      "supplier_id": "S3",
+      "rationale": "Inventory position covers 17.4 days (until day 69.4), past the end of S2 disruption on day 68. No order needed."
+     },
+     "result": {
+      "status": "skipped",
+      "reason": "inventory position already covers the target",
+      "calculation": {
+       "sku": "SKU06",
+       "supplier_id": "S3",
+       "lead_days": 9,
+       "demand_over_lead_plus_cover": 224.0,
+       "extra_expected_units": 0.0,
+       "safety_stock": 15.3,
+       "inventory_position": 431,
+       "recommended_qty": 0,
+       "moq": 192,
+       "est_value": 0.0
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Cover (11.8 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 before S2 disruption starts on day 58.",
+      "target_cover_days": 14,
+      "supplier_id": "S3",
+      "sku_id": "SKU07"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P052-2",
+       "sku": "SKU07",
+       "supplier_id": "S3",
+       "qty": 397,
+       "rationale": "Cover (11.8 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 before S2 disruption starts on day 58.",
+       "order_value": 13778.76,
+       "cover_days_after": 23.6,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "sku_id": "SKU08",
+      "rationale": "Cover (10.7 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 before S2 disruption starts on day 58."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P052-3",
+       "sku": "SKU08",
+       "supplier_id": "S3",
+       "qty": 352,
+       "rationale": "Cover (10.7 days) exceeds S3 lead time (9 days); ordering from lower-cost S3 before S2 disruption starts on day 58.",
+       "order_value": 17157.61,
+       "cover_days_after": 24.0,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 59,
+   "flagged": [
+    {
+     "sku": "SKU02",
+     "days_of_cover": 10.2,
+     "reasons": [
+      "low cover: 10.2 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU05",
+     "days_of_cover": 8.7,
+     "reasons": [
+      "low cover: 8.7 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU06",
+     "days_of_cover": 11.3,
+     "reasons": [
+      "low cover: 11.3 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0039",
+     "sku": "SKU02",
+     "supplier": "S3",
+     "qty": 276,
+     "unit_price": 22.86,
+     "day_placed": 59,
+     "promised_day": 68,
+     "rationale": "Current cover (10.2 days) exceeds S3 lead time (9 days) and S2 is unavailable; ordering from S3 for best unit cost.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0040",
+     "sku": "SKU05",
+     "supplier": "S1",
+     "qty": 132,
+     "unit_price": 51.43,
+     "day_placed": 59,
+     "promised_day": 61,
+     "rationale": "Current cover (8.7 days) is shorter than S3 lead time (9 days) and S2 is unavailable; using S1 to prevent stockout.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0041",
+     "sku": "SKU06",
+     "supplier": "S3",
+     "qty": 302,
+     "unit_price": 45.84,
+     "day_placed": 59,
+     "promised_day": 68,
+     "rationale": "Current cover (11.3 days) exceeds S3 lead time (9 days) and S2 is unavailable; ordering from S3 for best unit cost.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU02: 276 from S3 - Current cover (10.2 days) exceeds S3 lead time (9 days) and S2 is unavailable; ordering from S3 for best unit cost.\nSKU05: 132 from S1 - Current cover (8.7 days) is shorter than S3 lead time (9 days) and S2 is unavailable; using S1 to prevent stockout.\nSKU06: 302 from S3 - Current cover (11.3 days) exceeds S3 lead time (9 days) and S2 is unavailable; ordering from S3 for best unit cost.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 14,
+      "supplier_id": "S3",
+      "sku_id": "SKU02",
+      "rationale": "Current cover (10.2 days) exceeds S3 lead time (9 days) and S2 is unavailable; ordering from S3 for best unit cost."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P059-1",
+       "sku": "SKU02",
+       "supplier_id": "S3",
+       "qty": 276,
+       "rationale": "Current cover (10.2 days) exceeds S3 lead time (9 days) and S2 is unavailable; ordering from S3 for best unit cost.",
+       "order_value": 6310.02,
+       "cover_days_after": 24.4,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Current cover (8.7 days) is shorter than S3 lead time (9 days) and S2 is unavailable; using S1 to prevent stockout.",
+      "target_cover_days": 14,
+      "supplier_id": "S1",
+      "sku_id": "SKU05"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P059-2",
+       "sku": "SKU05",
+       "supplier_id": "S1",
+       "qty": 132,
+       "rationale": "Current cover (8.7 days) is shorter than S3 lead time (9 days) and S2 is unavailable; using S1 to prevent stockout.",
+       "order_value": 6788.81,
+       "cover_days_after": 16.6,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Current cover (11.3 days) exceeds S3 lead time (9 days) and S2 is unavailable; ordering from S3 for best unit cost.",
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "sku_id": "SKU06"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P059-3",
+       "sku": "SKU06",
+       "supplier_id": "S3",
+       "qty": 302,
+       "rationale": "Current cover (11.3 days) exceeds S3 lead time (9 days) and S2 is unavailable; ordering from S3 for best unit cost.",
+       "order_value": 13843.44,
+       "cover_days_after": 24.0,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 61,
+   "flagged": [
+    {
+     "sku": "SKU01",
+     "days_of_cover": 10.2,
+     "reasons": [
+      "new disruption DISRUPT2 at S1 (delay, days 68-81)"
+     ]
+    },
+    {
+     "sku": "SKU03",
+     "days_of_cover": 10.3,
+     "reasons": [
+      "new disruption DISRUPT2 at S1 (delay, days 68-81)"
+     ]
+    },
+    {
+     "sku": "SKU04",
+     "days_of_cover": 15.3,
+     "reasons": [
+      "new disruption DISRUPT2 at S1 (delay, days 68-81)"
+     ]
+    },
+    {
+     "sku": "SKU05",
+     "days_of_cover": 15.2,
+     "reasons": [
+      "new disruption DISRUPT2 at S1 (delay, days 68-81)"
+     ]
+    },
+    {
+     "sku": "SKU07",
+     "days_of_cover": 15.4,
+     "reasons": [
+      "new disruption DISRUPT2 at S1 (delay, days 68-81)"
+     ]
+    },
+    {
+     "sku": "SKU08",
+     "days_of_cover": 11.7,
+     "reasons": [
+      "new disruption DISRUPT2 at S1 (delay, days 68-81)"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0042",
+     "sku": "SKU01",
+     "supplier": "S1",
+     "qty": 402,
+     "unit_price": 29.48,
+     "day_placed": 61,
+     "promised_day": 63,
+     "rationale": "Order from S1 to cover remaining 4 days of PROMO2 demand and avoid stockout before S3 delivery.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0043",
+     "sku": "SKU03",
+     "supplier": "S3",
+     "qty": 211,
+     "unit_price": 16.53,
+     "day_placed": 61,
+     "promised_day": 70,
+     "rationale": "Order from S3 (9d lead time) to secure discount price; 10.3 days cover ensures stock lasts until arrival on day 70.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0044",
+     "sku": "SKU04",
+     "supplier": "S3",
+     "qty": 202,
+     "unit_price": 29.15,
+     "day_placed": 61,
+     "promised_day": 70,
+     "rationale": "Order from S3 (9d lead time) at lowest price; 15.3 days cover easily covers lead time.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0045",
+     "sku": "SKU05",
+     "supplier": "S3",
+     "qty": 137,
+     "unit_price": 40.41,
+     "day_placed": 61,
+     "promised_day": 70,
+     "rationale": "Order from S3 (9d lead time) at lowest price; 15.2 days cover covers lead time safely.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0046",
+     "sku": "SKU07",
+     "supplier": "S3",
+     "qty": 253,
+     "unit_price": 34.71,
+     "day_placed": 61,
+     "promised_day": 70,
+     "rationale": "Order from S3 (9d lead time) at lowest price to maintain cover beyond current 15.4 days.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0047",
+     "sku": "SKU08",
+     "supplier": "S3",
+     "qty": 351,
+     "unit_price": 48.74,
+     "day_placed": 61,
+     "promised_day": 70,
+     "rationale": "Order from S3 (9d lead time) at lowest price; 11.7 days cover comfortably bridges delivery on day 70.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU01: Order from S1 (fast lead time 2d) to cover ongoing promotion demand (PROMO2) and avoid stockout before S3 could arrive.\nSKU03: Order from S3 (lead time 9d) at lowest cost ($16.53); current 10.3 days of cover allows arrival on day 70 prior to depletion.\nSKU04: Order from S3 (lead time 9d) at lowest cost ($29.15); 15.3 days of cover comfortably bridges the 9-day lead time.\nSKU05: Order from S3 (lead time 9d) at lowest cost ($40.41); 15.2 days of cover easily covers arrival by day 70.\nSKU07: Order from S3 (lead time 9d) at lowest cost ($34.71) to replenish stock following today's incoming PO0037 delivery.\nSKU08: Order from S3 (lead time 9d) at lowest cost ($48.74); 11.7 days of cover allows safe delivery on day 70.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU01",
+      "rationale": "Order from S1 to cover remaining 4 days of PROMO2 demand and avoid stockout before S3 delivery.",
+      "supplier_id": "S1",
+      "target_cover_days": 14,
+      "extra_expected_units": 198.91
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P061-1",
+       "sku": "SKU01",
+       "supplier_id": "S1",
+       "qty": 402,
+       "rationale": "Order from S1 to cover remaining 4 days of PROMO2 demand and avoid stockout before S3 delivery.",
+       "order_value": 11850.32,
+       "cover_days_after": 21.5,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Order from S3 (9d lead time) to secure discount price; 10.3 days cover ensures stock lasts until arrival on day 70.",
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "sku_id": "SKU03"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P061-2",
+       "sku": "SKU03",
+       "supplier_id": "S3",
+       "qty": 211,
+       "rationale": "Order from S3 (9d lead time) to secure discount price; 10.3 days cover ensures stock lasts until arrival on day 70.",
+       "order_value": 3487.07,
+       "cover_days_after": 23.7,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU04",
+      "rationale": "Order from S3 (9d lead time) at lowest price; 15.3 days cover easily covers lead time.",
+      "target_cover_days": 14,
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P061-3",
+       "sku": "SKU04",
+       "supplier_id": "S3",
+       "qty": 202,
+       "rationale": "Order from S3 (9d lead time) at lowest price; 15.3 days cover easily covers lead time.",
+       "order_value": 5889.19,
+       "cover_days_after": 23.3,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 14,
+      "supplier_id": "S3",
+      "sku_id": "SKU05",
+      "rationale": "Order from S3 (9d lead time) at lowest price; 15.2 days cover covers lead time safely."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P061-4",
+       "sku": "SKU05",
+       "supplier_id": "S3",
+       "qty": 137,
+       "rationale": "Order from S3 (9d lead time) at lowest price; 15.2 days cover covers lead time safely.",
+       "order_value": 5536.12,
+       "cover_days_after": 23.6,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Order from S3 (9d lead time) at lowest price to maintain cover beyond current 15.4 days.",
+      "sku_id": "SKU07",
+      "target_cover_days": 14,
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P061-5",
+       "sku": "SKU07",
+       "supplier_id": "S3",
+       "qty": 253,
+       "rationale": "Order from S3 (9d lead time) at lowest price to maintain cover beyond current 15.4 days.",
+       "order_value": 8780.92,
+       "cover_days_after": 23.0,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S3",
+      "sku_id": "SKU08",
+      "rationale": "Order from S3 (9d lead time) at lowest price; 11.7 days cover comfortably bridges delivery on day 70.",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P061-6",
+       "sku": "SKU08",
+       "supplier_id": "S3",
+       "qty": 351,
+       "rationale": "Order from S3 (9d lead time) at lowest price; 11.7 days cover comfortably bridges delivery on day 70.",
+       "order_value": 17108.86,
+       "cover_days_after": 23.4,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 66,
+   "flagged": [
+    {
+     "sku": "SKU01",
+     "days_of_cover": 10.9,
+     "reasons": [
+      "low cover: 10.9 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0048",
+     "sku": "SKU01",
+     "supplier": "S3",
+     "qty": 647,
+     "unit_price": 22.0,
+     "day_placed": 66,
+     "promised_day": 75,
+     "rationale": "Inventory position provides 10.9 days of cover, which safely covers S3's 9-day lead time. S2 is currently unavailable due to disruption, so ordering from S3 is the most cost-effective option ($23.16/unit).",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU01: 647 from S3 - Inventory position provides 10.9 days of cover, which safely covers S3's 9-day lead time. S2 is currently unavailable due to disruption, so ordering from S3 is the most cost-effective option ($23.16/unit).",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S3",
+      "sku_id": "SKU01",
+      "rationale": "Inventory position provides 10.9 days of cover, which safely covers S3's 9-day lead time. S2 is currently unavailable due to disruption, so ordering from S3 is the most cost-effective option ($23.16/unit).",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P066-1",
+       "sku": "SKU01",
+       "supplier_id": "S3",
+       "qty": 647,
+       "rationale": "Inventory position provides 10.9 days of cover, which safely covers S3's 9-day lead time. S2 is currently unavailable due to disruption, so ordering from S3 is the most cost-effective option ($23.16/unit).",
+       "order_value": 14236.28,
+       "cover_days_after": 24.9,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 70,
+   "flagged": [
+    {
+     "sku": "SKU06",
+     "days_of_cover": 11.0,
+     "reasons": [
+      "low cover: 11.0 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0049",
+     "sku": "SKU06",
+     "supplier": "S3",
+     "qty": 331,
+     "unit_price": 45.84,
+     "day_placed": 70,
+     "promised_day": 79,
+     "rationale": "11 days of cover is sufficient to cover S3 lead time of 9 days without stockout risk; S3 offers lowest cost ($45.84/unit).",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU06: Proposing order with S3 (Standard/BulkValue) as 11 days of cover is sufficient to comfortably reach S3's 9-day lead time without risk of stockout, taking advantage of the lowest unit cost ($45.84).",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU06",
+      "target_cover_days": 14,
+      "supplier_id": "S3",
+      "rationale": "11 days of cover is sufficient to cover S3 lead time of 9 days without stockout risk; S3 offers lowest cost ($45.84/unit)."
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P070-1",
+       "sku": "SKU06",
+       "supplier_id": "S3",
+       "qty": 331,
+       "rationale": "11 days of cover is sufficient to cover S3 lead time of 9 days without stockout risk; S3 offers lowest cost ($45.84/unit).",
+       "order_value": 15172.78,
+       "cover_days_after": 24.0,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 73,
+   "flagged": [
+    {
+     "sku": "SKU02",
+     "days_of_cover": 8.3,
+     "reasons": [
+      "low cover: 8.3 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU03",
+     "days_of_cover": 11.3,
+     "reasons": [
+      "low cover: 11.3 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU07",
+     "days_of_cover": 10.4,
+     "reasons": [
+      "low cover: 10.4 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU08",
+     "days_of_cover": 11.3,
+     "reasons": [
+      "low cover: 11.3 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0050",
+     "sku": "SKU02",
+     "supplier": "S2",
+     "qty": 236,
+     "unit_price": 25.98,
+     "day_placed": 73,
+     "promised_day": 78,
+     "rationale": "Current cover of 8.3 days is less than S3 lead time (9 days), so ordering from S2 (5-day lead time) to avoid stockout.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0051",
+     "sku": "SKU03",
+     "supplier": "S3",
+     "qty": 211,
+     "unit_price": 16.53,
+     "day_placed": 73,
+     "promised_day": 82,
+     "rationale": "Current cover of 11.3 days covers S3 lead time (9 days), ordering from S3 for lowest cost.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0052",
+     "sku": "SKU07",
+     "supplier": "S3",
+     "qty": 455,
+     "unit_price": 34.71,
+     "day_placed": 73,
+     "promised_day": 82,
+     "rationale": "Current cover of 10.4 days covers S3 lead time (9 days), ordering from S3 for lowest cost.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0053",
+     "sku": "SKU08",
+     "supplier": "S3",
+     "qty": 389,
+     "unit_price": 48.74,
+     "day_placed": 73,
+     "promised_day": 82,
+     "rationale": "Current cover of 11.3 days covers S3 lead time (9 days), ordering from S3 for lowest cost.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU02: Proposing order with S2 (5-day lead time) as current cover (8.3 days) is below S3's lead time (9 days).\nSKU03: Proposing order with S3 (9-day lead time) as current cover (11.3 days) comfortably exceeds lead time for lowest cost.\nSKU07: Proposing order with S3 (9-day lead time) as current cover (10.4 days) exceeds lead time for lowest cost.\nSKU08: Proposing order with S3 (9-day lead time) as current cover (11.3 days) exceeds lead time for lowest cost.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S2",
+      "rationale": "Current cover of 8.3 days is less than S3 lead time (9 days), so ordering from S2 (5-day lead time) to avoid stockout.",
+      "sku_id": "SKU02",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P073-1",
+       "sku": "SKU02",
+       "supplier_id": "S2",
+       "qty": 236,
+       "rationale": "Current cover of 8.3 days is less than S3 lead time (9 days), so ordering from S2 (5-day lead time) to avoid stockout.",
+       "order_value": 6131.28,
+       "cover_days_after": 19.6,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU03",
+      "target_cover_days": 14,
+      "rationale": "Current cover of 11.3 days covers S3 lead time (9 days), ordering from S3 for lowest cost.",
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P073-2",
+       "sku": "SKU03",
+       "supplier_id": "S3",
+       "qty": 211,
+       "rationale": "Current cover of 11.3 days covers S3 lead time (9 days), ordering from S3 for lowest cost.",
+       "order_value": 3487.07,
+       "cover_days_after": 24.4,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S3",
+      "rationale": "Current cover of 10.4 days covers S3 lead time (9 days), ordering from S3 for lowest cost.",
+      "target_cover_days": 14,
+      "sku_id": "SKU07"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P073-3",
+       "sku": "SKU07",
+       "supplier_id": "S3",
+       "qty": 455,
+       "rationale": "Current cover of 10.4 days covers S3 lead time (9 days), ordering from S3 for lowest cost.",
+       "order_value": 15791.78,
+       "cover_days_after": 23.7,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S3",
+      "rationale": "Current cover of 11.3 days covers S3 lead time (9 days), ordering from S3 for lowest cost.",
+      "sku_id": "SKU08",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P073-4",
+       "sku": "SKU08",
+       "supplier_id": "S3",
+       "qty": 389,
+       "rationale": "Current cover of 11.3 days covers S3 lead time (9 days), ordering from S3 for lowest cost.",
+       "order_value": 18961.1,
+       "cover_days_after": 24.1,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 77,
+   "flagged": [
+    {
+     "sku": "SKU04",
+     "days_of_cover": 10.4,
+     "reasons": [
+      "low cover: 10.4 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU05",
+     "days_of_cover": 10.5,
+     "reasons": [
+      "low cover: 10.5 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0054",
+     "sku": "SKU04",
+     "supplier": "S3",
+     "qty": 311,
+     "unit_price": 29.15,
+     "day_placed": 77,
+     "promised_day": 86,
+     "rationale": "Current cover of 10.4 days exceeds S3 lead time of 9 days; ordering from S3 to minimize purchase cost.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0055",
+     "sku": "SKU05",
+     "supplier": "S3",
+     "qty": 209,
+     "unit_price": 40.41,
+     "day_placed": 77,
+     "promised_day": 86,
+     "rationale": "Current cover of 10.5 days exceeds S3 lead time of 9 days; ordering from S3 to minimize purchase cost.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU04: 311 from S3 - Current cover of 10.4 days exceeds S3 lead time of 9 days; ordering from S3 to minimize purchase cost.\nSKU05: 209 from S3 - Current cover of 10.5 days exceeds S3 lead time of 9 days; ordering from S3 to minimize purchase cost.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "supplier_id": "S3",
+      "rationale": "Current cover of 10.4 days exceeds S3 lead time of 9 days; ordering from S3 to minimize purchase cost.",
+      "sku_id": "SKU04",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P077-1",
+       "sku": "SKU04",
+       "supplier_id": "S3",
+       "qty": 311,
+       "rationale": "Current cover of 10.4 days exceeds S3 lead time of 9 days; ordering from S3 to minimize purchase cost.",
+       "order_value": 9067.02,
+       "cover_days_after": 23.9,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU05",
+      "target_cover_days": 14,
+      "rationale": "Current cover of 10.5 days exceeds S3 lead time of 9 days; ordering from S3 to minimize purchase cost.",
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P077-2",
+       "sku": "SKU05",
+       "supplier_id": "S3",
+       "qty": 209,
+       "rationale": "Current cover of 10.5 days exceeds S3 lead time of 9 days; ordering from S3 to minimize purchase cost.",
+       "order_value": 8445.61,
+       "cover_days_after": 24.6,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 80,
+   "flagged": [
+    {
+     "sku": "SKU02",
+     "days_of_cover": 11.8,
+     "reasons": [
+      "low cover: 11.8 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0056",
+     "sku": "SKU02",
+     "supplier": "S3",
+     "qty": 277,
+     "unit_price": 22.86,
+     "day_placed": 80,
+     "promised_day": 89,
+     "rationale": "SKU02 has 11.8 days of cover remaining, which is sufficient to cover S3's 9-day lead time plus safety margin. Ordering from S3 to minimize unit cost.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU02: 277 from S3 - SKU02 has 11.8 days of cover remaining, which is sufficient to cover S3's 9-day lead time plus safety margin. Ordering from S3 to minimize unit cost.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU02",
+      "rationale": "SKU02 has 11.8 days of cover remaining, which is sufficient to cover S3's 9-day lead time plus safety margin. Ordering from S3 to minimize unit cost.",
+      "supplier_id": "S3",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P080-1",
+       "sku": "SKU02",
+       "supplier_id": "S3",
+       "qty": 277,
+       "rationale": "SKU02 has 11.8 days of cover remaining, which is sufficient to cover S3's 9-day lead time plus safety margin. Ordering from S3 to minimize unit cost.",
+       "order_value": 6332.88,
+       "cover_days_after": 24.2,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 84,
+   "flagged": [
+    {
+     "sku": "SKU06",
+     "days_of_cover": 11.9,
+     "reasons": [
+      "low cover: 11.9 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0057",
+     "sku": "SKU06",
+     "supplier": "S3",
+     "qty": 288,
+     "unit_price": 45.84,
+     "day_placed": 84,
+     "promised_day": 93,
+     "rationale": "Days of cover (11.9 days) exceeds S3 lead time (9 days), allowing us to order from low-cost supplier S3 ($45.84/unit) with sufficient safety buffer.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU06: 288 from S3 - Days of cover (11.9 days) exceeds S3 lead time (9 days), allowing us to order from low-cost supplier S3 ($45.84/unit) with sufficient safety buffer.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU06",
+      "supplier_id": "S3",
+      "rationale": "Days of cover (11.9 days) exceeds S3 lead time (9 days), allowing us to order from low-cost supplier S3 ($45.84/unit) with sufficient safety buffer.",
+      "target_cover_days": 14
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P084-1",
+       "sku": "SKU06",
+       "supplier_id": "S3",
+       "qty": 288,
+       "rationale": "Days of cover (11.9 days) exceeds S3 lead time (9 days), allowing us to order from low-cost supplier S3 ($45.84/unit) with sufficient safety buffer.",
+       "order_value": 13201.69,
+       "cover_days_after": 24.2,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "day": 87,
+   "flagged": [
+    {
+     "sku": "SKU03",
+     "days_of_cover": 11.8,
+     "reasons": [
+      "low cover: 11.8 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU05",
+     "days_of_cover": 11.3,
+     "reasons": [
+      "low cover: 11.3 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU07",
+     "days_of_cover": 10.2,
+     "reasons": [
+      "low cover: 10.2 days of inventory position"
+     ]
+    },
+    {
+     "sku": "SKU08",
+     "days_of_cover": 10.1,
+     "reasons": [
+      "low cover: 10.1 days of inventory position"
+     ]
+    }
+   ],
+   "placed": [
+    {
+     "po_id": "PO0058",
+     "sku": "SKU03",
+     "supplier": "S3",
+     "qty": 195,
+     "unit_price": 16.53,
+     "day_placed": 87,
+     "promised_day": 96,
+     "rationale": "Current inventory cover is 11.8 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0059",
+     "sku": "SKU05",
+     "supplier": "S3",
+     "qty": 217,
+     "unit_price": 40.41,
+     "day_placed": 87,
+     "promised_day": 96,
+     "rationale": "Current inventory cover is 11.3 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0060",
+     "sku": "SKU07",
+     "supplier": "S3",
+     "qty": 456,
+     "unit_price": 34.71,
+     "day_placed": 87,
+     "promised_day": 96,
+     "rationale": "Current inventory cover is 10.2 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+     "status": "open"
+    },
+    {
+     "po_id": "PO0061",
+     "sku": "SKU08",
+     "supplier": "S3",
+     "qty": 426,
+     "unit_price": 48.74,
+     "day_placed": 87,
+     "promised_day": 96,
+     "rationale": "Current inventory cover is 10.1 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+     "status": "open"
+    }
+   ],
+   "denied": [],
+   "summary": "SKU03: 195 from S3 - Current inventory cover is 11.8 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.\nSKU05: 217 from S3 - Current inventory cover is 11.3 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.\nSKU07: 456 from S3 - Current inventory cover is 10.2 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.\nSKU08: 426 from S3 - Current inventory cover is 10.1 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+   "transcript": [
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU03",
+      "target_cover_days": 14,
+      "rationale": "Current inventory cover is 11.8 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P087-1",
+       "sku": "SKU03",
+       "supplier_id": "S3",
+       "qty": 195,
+       "rationale": "Current inventory cover is 11.8 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+       "order_value": 3222.65,
+       "cover_days_after": 24.6,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "rationale": "Current inventory cover is 11.3 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+      "supplier_id": "S3",
+      "target_cover_days": 14,
+      "sku_id": "SKU05"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P087-2",
+       "sku": "SKU05",
+       "supplier_id": "S3",
+       "qty": 217,
+       "rationale": "Current inventory cover is 11.3 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+       "order_value": 8768.88,
+       "cover_days_after": 24.2,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "target_cover_days": 14,
+      "supplier_id": "S3",
+      "rationale": "Current inventory cover is 10.2 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+      "sku_id": "SKU07"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P087-3",
+       "sku": "SKU07",
+       "supplier_id": "S3",
+       "qty": 456,
+       "rationale": "Current inventory cover is 10.2 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+       "order_value": 15826.48,
+       "cover_days_after": 23.7,
+       "needs_approval": true
+      }
+     }
+    },
+    {
+     "tool": "propose_purchase_order",
+     "args": {
+      "sku_id": "SKU08",
+      "rationale": "Current inventory cover is 10.1 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+      "target_cover_days": 14,
+      "supplier_id": "S3"
+     },
+     "result": {
+      "status": "pending_human_approval",
+      "proposal": {
+       "proposal_id": "P087-4",
+       "sku": "SKU08",
+       "supplier_id": "S3",
+       "qty": 426,
+       "rationale": "Current inventory cover is 10.1 days, sufficient to cover S3 lead time (9 days). Order placed with S3 BulkValue for 14 days target cover.",
+       "order_value": 20764.6,
+       "cover_days_after": 24.1,
+       "needs_approval": true
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

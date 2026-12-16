@@ -12,7 +12,7 @@ sentences, so that you can answer in your own words.
 demand, compares supplier quotes, and reacts to announced promotions and supplier shutdowns, which classical
 reorder-point rules ignore. The LLM only decides strategy; tools do the arithmetic, deterministic guardrails
 validate every order, and high-value orders pause for human approval using LangGraph interrupts. I
-benchmarked it against two (s, Q) policies on identical simulated demand: *[result once measured]*."
+benchmarked it against two (s, Q) policies on identical simulated demand: it cut lost sales by 72 to 80 percent and was 8.5% cheaper than the standard rule, but 8% more expensive than the cheapest-supplier rule, so it's a service-versus-cost trade-off, not a free win."
 
 ### 2 minutes (use this structure)
 1. **Problem:** reorder rules handle normal demand but can't read "promotion next week" or "supplier shut on
@@ -25,7 +25,9 @@ benchmarked it against two (s, Q) policies on identical simulated demand: *[resu
    the orders. Every 15 days a reflection step writes lessons into memory.
 4. **Safety:** two-phase actions. The model can only propose. Budget, cover limit, MOQ and availability are
    checked in Python, and orders above $3,000 need human approval.
-5. **Results:** *[fill rate, stockout and cost vs both baselines, LLM calls per episode]*.
+5. **Results:** over 3 seeds the fill rate was 99.2% versus 97.0% and 95.7%, and the stockout rate 0.84% versus 3.02% and 4.31%.
+   Net cost was 8.5% below the standard rule and 8.0% above the cheapest-supplier rule. Each 90-day episode
+   used about 34 LLM calls and cost about $0.30. A reflection ablation showed no benefit, and I report that.
 6. **What I learned:** keeping arithmetic out of the LLM and returning readable rejection reasons did more
    for reliability than prompt tuning.
 
@@ -112,7 +114,8 @@ Without it, a policy that stops buying near the end looks cheaper. Valuing the r
 comparison fair.
 
 **Q7. What was the cost and latency of the agent?**
-*[from results: LLM calls, tokens and review sessions per 90-day episode]*. The monitor keeps calls low:
+Per 90-day episode: about 34 Gemini calls in 25 review sessions, 75k input and 76k output tokens, about
+US$0.30, and about 6 to 7 minutes of total model latency. Output tokens, mostly thinking, dominate the cost. The monitor keeps calls low:
 the agent runs only when a SKU is at risk or an event appears, not for every SKU every day.
 
 **Q8. What happens when a tool call fails or the model passes bad arguments?**
@@ -122,8 +125,13 @@ counter tracks how often the cap is reached.
 
 **Q9. How does reflection help? Did you measure it?**
 Every 15 days the model gets per-SKU outcomes, including promised versus actual arrival dates, and writes at
-most 5 lessons that are added to later prompts. To measure it, run the `agent_no_reflection` ablation.
-*[say what you found; if it didn't help much, say so, because that is a fine answer]*.
+most 5 lessons that are added to later prompts. I measured it with an
+`agent_no_reflection` ablation on the same three seeds. **It didn't help.** Without reflection, the stockout
+rate was 0.28% versus 0.84%, and net cost was within noise ($449,957 versus $453,053, with the sign changing
+across seeds). My reading is that the prompt and prefetched context already gave the model what the lessons
+repeated, and that the free-text lessons pushed it towards over-caution. With one LLM run per seed I can't
+claim reflection is *harmful*, only that it gave no detectable benefit for about 20% more tokens. Next I would
+try structured memory (numeric per-SKU forecast corrections) and run several LLM samples per seed.
 
 **Q10. Why LangGraph rather than a simple while loop?**
 For the loop alone, a while loop is enough, and the review node is one. LangGraph adds the things that are
@@ -131,7 +139,7 @@ hard to build yourself: explicit state, checkpointing, interrupt and resume for 
 that is easy to extend (for example a separate supplier-negotiation node).
 
 **Q11. Why Gemini? Would it work with other models?**
-I chose Gemini for the free tier. The agent depends only on a small `ChatSession` interface (`send_user`,
+I chose Gemini for cost: a full 90-day episode costs about US$0.30 on gemini-3.5-flash. The agent depends only on a small `ChatSession` interface (`send_user`,
 `send_tool_results`), so another provider is one new adapter class.
 
 **Q12. What are the limitations?**
