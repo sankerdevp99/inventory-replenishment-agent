@@ -1,0 +1,20 @@
+{
+ "policy": "sq_cheapest",
+ "seed": 2,
+ "kpis": {
+  "days": 90,
+  "demand_units": 19508,
+  "fill_rate": 0.9575,
+  "lost_units": 830,
+  "stockout_rate": 0.0425,
+  "stockout_sku_days_pct": 3.75,
+  "purchase_cost": 436871.46,
+  "ordering_cost": 2360.0,
+  "holding_cost": 2969.08,
+  "stockout_penalty": 24394.92,
+  "ending_inventory_value": 88343.67,
+  "net_cost": 378251.79,
+  "avg_inventory_value": 40137.58,
+  "n_purchase_orders": 59
+ }
+}
