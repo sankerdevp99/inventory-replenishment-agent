@@ -85,7 +85,17 @@ def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     out = Path(a.out)
-    results = {p: [run_one(p, s, out, a.days) for s in a.seeds] for p in a.policies}
+    from .llm import DailyQuotaExceeded
+
+    results: dict[str, list[dict]] = {}
+    try:
+        for p in a.policies:
+            results[p] = [run_one(p, s, out, a.days) for s in a.seeds]
+    except DailyQuotaExceeded as e:
+        print(f"\nStopped: Gemini free-tier daily quota reached ({e}).\n"
+              "Re-run the same command later: every saved response in results/llm_cache is replayed instantly, "
+              "so the run continues exactly where it stopped.")
+        sys.exit(2)
     print(summarize(results, out))
 
 

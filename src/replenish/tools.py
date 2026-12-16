@@ -88,7 +88,22 @@ class ToolBox:
                 "inventory_position": ip, "recommended_qty": qty, "moq": q["moq"],
                 "est_value": round(qty * self.sim.quote(sku_id, supplier_id, max(qty, 1))["unit_price"], 2)}
 
-    def propose_purchase_order(self, sku_id: str, supplier_id: str, qty: int, rationale: str) -> dict:
+    def propose_purchase_order(self, sku_id: str, supplier_id: str, rationale: str, qty: int | None = None,
+                               target_cover_days: float | None = None, extra_expected_units: float = 0.0,
+                               service_level: float = 0.95) -> dict:
+        """Give either an explicit qty, or target_cover_days (+ promo uplift) and let the calculator size it."""
+        calc = None
+        if qty is None:
+            if target_cover_days is None:
+                return {"status": "rejected", "reasons": ["give qty or target_cover_days"]}
+            calc = self.calculate_order_quantity(sku_id, supplier_id, target_cover_days,
+                                                 extra_expected_units, service_level)
+            if "error" in calc:
+                return {"status": "rejected", "reasons": [calc["error"]]}
+            qty = calc["recommended_qty"]
+            if qty <= 0:
+                return {"status": "skipped", "reason": "inventory position already covers the target",
+                        "calculation": calc}
         try:
             qty = int(qty)
         except (TypeError, ValueError):
@@ -96,15 +111,14 @@ class ToolBox:
         pending = sum(p["order_value"] for p in self.proposals)
         g = check_purchase_order(self.sim, sku_id, supplier_id, qty, pending_value=pending)
         if not g.allowed:
-            return {"status": "rejected", "reasons": g.reasons,
-                    "hint": "fix the issue and propose again, or skip this SKU"}
+            return {"status": "rejected", "qty": qty, "reasons": g.reasons,
+                    "hint": "fix the issue (e.g. smaller target_cover_days or another supplier) and propose again, or skip"}
         prop = {"proposal_id": f"P{self.sim.day:03d}-{len(self.proposals) + 1}", "sku": sku_id,
-                "supplier_id": supplier_id, "qty": qty, "rationale": rationale[:400],
+                "supplier_id": supplier_id, "qty": qty, "rationale": str(rationale)[:400],
                 "order_value": g.order_value, "cover_days_after": g.cover_days_after,
                 "needs_approval": g.needs_approval}
         self.proposals.append(prop)
-        return {"status": "pending_human_approval" if g.needs_approval else "accepted",
-                "proposal": prop}
+        return {"status": "pending_human_approval" if g.needs_approval else "accepted", "proposal": prop}
 
     # ------------------------------------------------------------------ registry
     def registry(self) -> dict[str, Callable[..., Any]]:
@@ -160,11 +174,17 @@ TOOL_SCHEMAS: list[dict] = [
     },
     {
         "name": "propose_purchase_order",
-        "description": "Propose a purchase order. Guardrails check it; it is either accepted, rejected with reasons, "
-                       "or queued for human approval (high value). Always give a short rationale.",
+        "description": "Propose a purchase order. Either give `qty`, or give `target_cover_days` (+ `extra_expected_units` "
+                       "for promotions) and the calculator sizes it (lead-time demand + cover + safety stock - inventory "
+                       "position). Guardrails check it: accepted, rejected with reasons, skipped (not needed), or queued "
+                       "for human approval (high value). Always give a short rationale.",
         "parameters": {"type": "object", "properties": {
             "sku_id": {"type": "string"}, "supplier_id": {"type": "string"},
-            "qty": {"type": "integer"}, "rationale": {"type": "string"}},
-            "required": ["sku_id", "supplier_id", "qty", "rationale"]},
+            "rationale": {"type": "string"},
+            "qty": {"type": "integer", "description": "explicit quantity (optional)"},
+            "target_cover_days": {"type": "number", "description": "days of demand to cover after arrival"},
+            "extra_expected_units": {"type": "number", "description": "promotion uplift units within the window"},
+            "service_level": {"type": "number", "description": "0.90-0.99, default 0.95"}},
+            "required": ["sku_id", "supplier_id", "rationale"]},
     },
 ]

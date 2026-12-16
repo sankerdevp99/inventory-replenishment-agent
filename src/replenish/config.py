@@ -31,6 +31,8 @@ class SimConfig(BaseModel):
     reflect_every_days: int = 15
     max_agent_steps: int = 10  # LLM turns per review session
     snooze_days: int = 2  # after a "no order" decision, don't re-flag the SKU for N days
+    review_weekdays: tuple[int, ...] = (0, 3)  # routine reviews Mon + Thu; urgent cover & new events any day
+    urgent_cover_days: float = 4.0  # below this cover a SKU is flagged even on non-review days
 
     model_config = {"frozen": False}
 

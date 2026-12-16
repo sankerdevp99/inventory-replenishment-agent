@@ -90,24 +90,16 @@ def test_toolbox_reports_errors_instead_of_raising():
 
 # ---------------------------------------------------------------- agent graph with a scripted LLM
 def scripted_policy(history):
-    """Mimics a sensible agent: briefing -> calculator -> propose -> summary."""
+    """Mimics an efficient agent: one turn of parallel proposals sized by the calculator."""
     n_tools = sum(1 for kind, _ in history if kind == "tools")
     if n_tools == 0:
-        flagged = json.loads(re.search(r"\[.*\]", history[0][1], re.S).group(0))
-        return LLMResponse("", [ToolCall(None, "get_sku_briefing", {"sku_ids": [f["sku"] for f in flagged]})])
-    last = history[-1][1]
-    if n_tools == 1:
-        skus = last[0][1]["skus"]
-        return LLMResponse("", [ToolCall(None, "calculate_order_quantity",
-                                         {"sku_id": s, "supplier_id": "S2", "target_cover_days": 14})
-                                for s in skus])
-    if n_tools == 2:
+        text = history[0][1]
+        context = json.loads(text[text.index("{"):text.rindex("}") + 1])
         calls = [ToolCall(None, "propose_purchase_order",
-                          {"sku_id": r["sku"], "supplier_id": "S2", "qty": r["recommended_qty"],
+                          {"sku_id": f["sku"], "supplier_id": "S2", "target_cover_days": 14,
                            "rationale": "restock to 14 days cover"})
-                 for _, r in last if r.get("recommended_qty", 0) > 0]
-        if calls:
-            return LLMResponse("", calls)
+                 for f in context["flagged"]]
+        return LLMResponse("restocking flagged SKUs", calls)
     return LLMResponse("done", [])
 
 
@@ -151,3 +143,26 @@ def test_reflection_memory_caps_lessons():
     m = ReflectionMemory()
     m.update(15, [f"lesson {i}" for i in range(9)])
     assert len(m.lessons) == 5 and "Lessons learned" in m.render()
+
+
+# ---------------------------------------------------------------- Gemini record/replay cache (no network)
+def test_gemini_cache_replays_without_calling_api(tmp_path, monkeypatch):
+    pytest.importorskip("google.genai")
+    from google.genai import types
+
+    from replenish.llm import GeminiLLM
+
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy")
+    llm = GeminiLLM(min_interval_s=0, cache_dir=str(tmp_path))
+    calls = {"n": 0}
+
+    def fake_generate_content(model, contents, config):
+        calls["n"] += 1
+        return types.GenerateContentResponse(candidates=[types.Candidate(content=types.Content(
+            role="model", parts=[types.Part(function_call=types.FunctionCall(name="get_upcoming_events", args={}))]))])
+
+    monkeypatch.setattr(llm.client.models, "generate_content", fake_generate_content)
+    r1 = llm.start_chat("sys", []).send_user("hello")
+    r2 = llm.start_chat("sys", []).send_user("hello")  # identical request -> served from disk
+    assert calls["n"] == 1 and llm.usage.cache_hits == 1
+    assert [c.name for c in r1.tool_calls] == [c.name for c in r2.tool_calls] == ["get_upcoming_events"]
